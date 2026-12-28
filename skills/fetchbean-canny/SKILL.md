@@ -1,6 +1,6 @@
 ---
 name: "fetchbean-canny"
-description: "Read and triage your Canny feedback through fetchbean (one key, with your Canny token held encrypted server-side instead of in config). Use when the user asks about their Canny boards, feature requests, bug reports, feedback, votes, roadmap, or changelog, or says 'my Canny' — for example listing top-voted requests, searching feedback, filing or updating a post, moving it along the roadmap, or publishing a changelog entry. Requires connecting Canny once in the fetchbean dashboard; calls before that return credential_required."
+description: "Read and triage your Canny feedback through fetchbean (one key, with your Canny token held encrypted server-side instead of in config). Use when the user asks about their Canny boards, feature requests, bug reports, feedback, votes, roadmap, ideas, insights, or changelog, or says 'my Canny' — for example listing top-voted requests, searching feedback, reading the insights or linked deals behind an idea, filing or updating a post, moving it along the roadmap, or publishing a changelog entry. Requires connecting Canny once in the fetchbean dashboard; calls before that return credential_required."
 ---
 
 # Canny (via fetchbean)
@@ -72,31 +72,58 @@ The HTTP calls below are the shortest path.
 
 - `canny_boards` () your boards (id, name, post count). The boardID everything else filters by.
 - `canny_posts` (boardID?, search?, status?, sort?, limit?, skip?, tagIDs?) feedback posts — sort by `score`, `trending`, `newest`, or `statusChanged`. Statuses: open, under review, planned, in progress, complete, closed.
-- `canny_post` (id) one post in full: details, status, score, author, tags.
-- `canny_comments` (postID?, boardID?, limit?, skip?) comments on a post or board.
-- `canny_votes` (postID?, boardID?, limit?) who voted on a post — the demand behind a request.
-- `canny_users` (limit?, cursor?) users in your workspace (cursor-paginated).
-- `canny_user` (id) one user by Canny id.
-- `canny_tags` (boardID, limit?) a board's tags (pass their ids as `tagIDs` to filter posts).
-- `canny_categories` (boardID, limit?) a board's categories.
-- `canny_status_changes` (limit?, skip?) roadmap activity: every status move, newest first.
+- `canny_post` (id | urlName + boardID) one post in full: details, status, score, author, tags. `urlName` is the slug in a post's Canny link, so a pasted link resolves without a search.
+- `canny_comments` (postID?, boardID?, authorID?, companyID?, limit?, cursor?) comments on a post or board.
+- `canny_votes` (postID?, boardID?, companyID?, userID?, limit?, cursor?) who voted on a post — the demand behind a request.
+- `canny_users` (limit?, cursor?) users in your workspace.
+- `canny_user` (id | userID | email) one user, by exactly one of: Canny id, your app's userID, or email.
+- `canny_tags` (boardID?, limit?) tags for one board, or every board when omitted (pass their ids as `tagIDs` to filter posts).
+- `canny_categories` (boardID?, limit?) categories for one board, or every board when omitted.
+- `canny_status_changes` (boardID?, limit?, cursor?) roadmap activity: every status move, newest first.
 - `canny_changelog` (type?, sort?, limit?) your changelog entries (new, improved, fixed).
+
+Comments, votes, status changes, users and companies paginate by `cursor` (response `{items, hasNextPage, cursor}`,
+except users and companies, which return `users` / `companies` in place of `items`); everything else takes `skip`.
+
+## Ideas tools
+
+Ideas are Canny's newer layer above boards and posts — one deduped record per request, grouped and owned,
+with the raw evidence and CRM deals attached. A workspace not on Canny Ideas gets an error back.
+
+- `canny_ideas` (search?, parentID?, filtering?, sort?, limit?, cursor?) list ideas. `filtering` is Canny's object: `{"filters":[{"resource":"ideaDefaultField","condition":"is","value":{"fieldID":"status","value":"planned"}}],"filtersOperator":"all"}`.
+- `canny_idea` (id? | urlName?) one idea in full.
+- `canny_insights` (ideaID?, limit?, cursor?) the captured feedback behind an idea, with author, company and priority.
+- `canny_opportunities` (limit?, skip?) Salesforce/HubSpot deals linked to ideas and posts — value, stage, won/closed.
+- `canny_groups` (limit?, cursor?) the group hierarchy ideas are organized into.
+- `canny_companies` (search?, segment?, limit?, cursor?) companies with member count and monthly spend.
+
+## Destructive tools
+
+Nothing here is recoverable — Canny has no soft delete or trash. Confirm with the user before calling one.
+
+- `canny_merge_posts` (mergePostID, intoPostID, mergerID?) / `canny_merge_ideas` (mergeIdeaID, intoIdeaID, mergerID?) fold a duplicate into the record you're keeping. Can't be split back out.
+- `canny_delete_post` (postID) deletes the post with its comments and votes. To retire a post without losing the feedback, `canny_change_status` to `closed` instead.
+- `canny_delete_idea` (id) — merging keeps the evidence, this doesn't.
+- `canny_delete_comment` (commentID) / `canny_delete_vote` (postID, voterID) — removing a vote just drops the score.
+- `canny_delete_category` (categoryID) refused while it has sub-categories; its posts survive uncategorized.
+- `canny_delete_company` (companyID) drops its spend off attributed votes; its users survive.
+- `canny_delete_user` (id) the widest one: deletes that user's every comment and vote, strips them as author from posts with other activity, and deletes outright any post left with none.
 
 ## Write tools
 
-- `canny_create_post` (boardID, title, details, authorID?, categoryID?) file a request or bug.
-- `canny_update_post` (postID, title?, details?) edit a post.
-- `canny_change_status` (postID, status, changerID?, shouldNotifyVoters?, commentValue?) move a post along the roadmap. **Voters are only emailed when `shouldNotifyVoters` is true** — it defaults false, so a routine status move stays quiet.
+- `canny_create_post` (boardID, title, details, authorID?, categoryID?, ownerID?, customFields?, eta?, etaPublic?, imageURLs?, createdAt?) file a request or bug. `eta` is `MM/YYYY`.
+- `canny_update_post` (postID, title?, details?, imageURLs?, eta?, etaPublic?, customFields?, ownerID?, changerID?) edit a post. Send `eta: null` to clear an ETA. `ownerID` reassigns the post's owner (`null` removes it); Canny requires a `changerID` with it, which defaults to the connection's admin user.
+- `canny_change_status` (postID, status, changerID?, shouldNotifyVoters?, commentValue?, commentImageURLs?) move a post along the roadmap. **Voters are only emailed when `shouldNotifyVoters` is true** — it defaults false, so a routine status move stays quiet.
 - `canny_add_tag` / `canny_remove_tag` (postID, tagID) tag or untag a post.
 - `canny_change_board` (postID, boardID) move a post to another board.
 - `canny_change_category` (postID, categoryID) recategorize a post.
-- `canny_create_comment` (postID, value, authorID?, internal?) reply on a post (`internal` keeps it team-only).
-- `canny_upsert_user` (email?, name?, userID?) create or update a user, then use its id as an author.
-- `canny_create_entry` (title, details, type?, published?, notify?, postIDs?) write a changelog entry. **Saves as a draft unless `published` is true**; `notify` emails subscribers.
+- `canny_create_comment` (postID, value?, imageURLs?, authorID?, internal?, shouldNotifyVoters?, createdAt?) reply on a post; `value` or `imageURLs` is required (`internal` keeps it team-only).
+- `canny_upsert_user` (name, email?, userID?, id?, alias?, avatarURL?, companies?) create or update a user, then use its id as an author. `name` is required.
+- `canny_create_entry` (title, details, type?, published?, publishedOn?, notify?, postIDs?) write a changelog entry. **Saves as a draft unless `published` is true**; `notify` emails subscribers.
 
 ## Anything else
 
-Canny has no delete tools here by design — the key is workspace-wide, and a deleted post can't be recovered. For any endpoint not covered above (including deletes), use the raw escape hatch, which POSTs any Canny endpoint on your key:
+For any endpoint not covered above — `votes/create`, `tags/create`, `categories/create`, `companies/create` and `update`, `users/find_or_create`, `users/remove_user_from_company`, `posts/link_jira` and `unlink_jira`, or Autopilot's `ai/enqueue` — use the raw escape hatch, which POSTs any Canny endpoint on your key:
 
 ```bash
 curl https://api.fetchbean.com/v1/run \

@@ -45,18 +45,19 @@ Lists take `page_number?` / `page_size?`; the singular reads take the record id.
 - `dodo_payment_line_items` (payment_id) — line items for a payment.
 - `dodo_subscriptions` / `dodo_subscription` (subscription_id) — subscriptions.
 - `dodo_customers` / `dodo_customer` (customer_id) — customers.
+- `dodo_customer_emails` (customer_id) — transactional emails sent to a customer in the last 180 days, with delivery outcome.
 - `dodo_products` — products.
 - `dodo_refunds` — refunds. `dodo_disputes` — disputes/chargebacks.
 - `dodo_payouts` — payouts. `dodo_balance_ledger` — balance ledger entries.
 - `dodo_discounts` — discount codes.
-- `dodo_licenses` — license keys. `dodo_validate_license` (license_key) — check a key is valid.
+- `dodo_licenses` — license keys (filter by `status`, `customer_id`, `product_id`). `dodo_validate_license` (license_key) — check a key is valid.
 
 ## Write tools
 
 - `dodo_create_refund` (payment_id, amount?, reason?) refund a payment — full, or partial with `amount`.
 - `dodo_cancel_subscription` (subscription_id) cancel a subscription.
 - `dodo_create_checkout` () create a hosted checkout / payment link.
-- `dodo_customer_portal` (customer_id) generate a self-serve billing-portal link for a customer.
+- `dodo_customer_portal` (customer_id, return_url?, send_email?) generate a self-serve billing-portal link for a customer; `send_email: true` also emails it to them.
 - `dodo_create_customer` (email, name?, phone_number?) create a customer.
 - `dodo_create_product` (name, ...) create a product (price/tax per Dodo's schema).
 - `dodo_activate_license` (license_key, name) activate a license key on a device/instance.

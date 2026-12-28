@@ -28,7 +28,7 @@
     },
     {
       "name": "fetchbean-canny",
-      "description": "Read and triage your Canny feedback through fetchbean (one key, with your Canny token held encrypted server-side instead of in config). Use when the user asks about their Canny boards, feature requests, bug reports, feedback, votes, roadmap, or changelog, or says 'my Canny' — for example listing top-voted requests, searching feedback, filing or updating a post, moving it along the roadmap, or publishing a changelog entry. Requires connecting Canny once in the fetchbean dashboard; calls before that return credential_required.",
+      "description": "Read and triage your Canny feedback through fetchbean (one key, with your Canny token held encrypted server-side instead of in config). Use when the user asks about their Canny boards, feature requests, bug reports, feedback, votes, roadmap, ideas, insights, or changelog, or says 'my Canny' — for example listing top-voted requests, searching feedback, reading the insights or linked deals behind an idea, filing or updating a post, moving it along the roadmap, or publishing a changelog entry. Requires connecting Canny once in the fetchbean dashboard; calls before that return credential_required.",
       "kind": "provider",
       "provider": "canny",
       "install": "npx skills add Tinkerers-Labs/fetchbean-skills --skill fetchbean-canny",

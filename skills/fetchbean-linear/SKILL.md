@@ -83,7 +83,7 @@ Linear reads accept either a UUID or the human identifier `ENG-123`. **Writes ne
 - `linear_workflow_states` (team_key?, first?) a team's workflow states (id, name, type) — the `stateId` to move an issue to. Filter by `team_key`.
 - `linear_users` (first?) workspace members (id, name, email) — the `assigneeId` for creating or reassigning.
 - `linear_labels` (first?) issue labels (id, name, team) — the `labelIds` for create/update.
-- `linear_projects` (first?) projects with status and progress.
+- `linear_projects` (first?, after?) projects with progress, target date, lead, and `status { id name type }` (the workspace's custom project status; `type` is one of backlog, planned, started, paused, completed, canceled). Linear deprecated the old `state` string, so read `status.type`.
 - `linear_viewer` () the Linear account your key authenticates as.
 
 ## Write tools

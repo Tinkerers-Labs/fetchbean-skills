@@ -61,25 +61,26 @@ The HTTP calls below are the shortest path.
 
 - `spaceship_domains` (take?, skip?) the domains in your account (expiry, auto-renew, nameservers).
 - `spaceship_domain` (domain) details for one domain.
-- `spaceship_dns_records` (domain, take?, skip?) the DNS records for a domain.
+- `spaceship_dns_records` (domain, take?, skip?, orderBy?) the DNS records for a domain.
 - `spaceship_domain_available` (domain) check whether a name is available to register.
+- `spaceship_domain_pricing` (domain) register, renew and transfer prices for a name, with your account's automatic promotions applied (returned whether or not it is available).
 
 ## Write tools
 
 - `spaceship_dns_save` (domain, items) add or update DNS records (upsert). `items` follows Spaceship's record schema (type, name, value, ttl).
-- `spaceship_dns_delete` (domain, items) delete the DNS records passed in `items`.
+- `spaceship_dns_delete` (domain, items) delete the DNS records passed in `items` (each with `type`, `name` and the record's value fields, as listed by `spaceship_dns_records`).
 - `spaceship_set_nameservers` (domain, ...) set a domain's nameservers (a provider preset or custom hosts).
-- `spaceship_set_autorenew` (domain, ...) turn auto-renew on or off.
+- `spaceship_set_autorenew` (domain, isEnabled) turn auto-renew on or off.
 
 ## Anything else
 
-For registration, renewal, transfers, contacts, or async operations, use the escape hatch — it calls any Spaceship endpoint on your key:
+For registration, renewal, transfers, contacts, TLD lists and prices, or async operations, use the escape hatch. It calls any Spaceship endpoint on your key; `path` is relative to `https://spaceship.dev/api/v1`, so leave the `/v1` off:
 
 ```bash
 curl https://api.fetchbean.com/v1/run \
   -H "X-API-Key: $(cat ~/.config/fetchbean/key)" \
   -H "Content-Type: application/json" \
-  -d '{"provider":"spaceship","endpoint":"/request","input":{"path":"/v1/domains","method":"GET"}}'
+  -d '{"provider":"spaceship","endpoint":"/request","input":{"path":"/tlds/pricing","method":"GET","query":{"take":25,"skip":0}}}'
 ```
 
 ## Safety

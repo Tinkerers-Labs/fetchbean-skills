@@ -65,8 +65,8 @@ The HTTP calls below are the shortest path.
 ## Read tools
 
 - `fireflies_search_transcripts` (query?, from_date?, to_date?, participants?, limit?) search meetings by keyword, date, and participant.
-- `fireflies_recent_meetings` (days?, limit?) your meetings from the last N days (default 7).
-- `fireflies_transcript` (transcript_id, include_sentences?) full transcript with summary, keywords, and action items.
+- `fireflies_recent_meetings` (days?, limit?) your meetings from the last N days (default 7). Under-reports badly, so never conclude "no meeting" from it: use `fireflies_search_transcripts` with `from_date` instead.
+- `fireflies_transcript` (transcript_id, include_sentences?) full transcript with summary, keywords, and action items. Fireflies' own summary reports what was proposed, not what was decided, so it inverts meetings that reversed course: pass `include_sentences: true` and read the turns before reporting any decision.
 - `fireflies_action_items` (transcript_id) just the action items and outline.
 - `fireflies_ai_app_outputs` (transcript_id?, app_id?, limit?) outputs from Fireflies AI Apps.
 - `fireflies_soundbites` (transcript_id?, mine?, my_team?, limit?) shareable audio and transcript clips.
