@@ -49,6 +49,7 @@ Keep the `id` from the result. Over MCP, call `run` with the same `provider`, `e
 |---|---|
 | `question` | Up to 1,000 characters. A phone alert shows only the first 180, so put the decision there |
 | `context` | What they need to know to decide without opening a laptop |
+| `attachments` | Up to 6 screenshots, clips or links, as `{"url", "title", "type"}`. See below |
 | `options` | 2 to 4 short answers (100 characters each at most). They can always write their own. Leave it out only when you need a fact |
 | `recommended` | Your suggestion. It is shown and never followed by itself |
 | `default` | The answer that counts if they do not reply in time. **Only for choices that can be undone.** Leave it out for spending, publishing, deleting, or messaging people |
@@ -57,6 +58,25 @@ Keep the `id` from the result. Over MCP, call `run` with the same `provider`, `e
 | `key` | Your own name for this question, such as `my-app:release-2.4`. Asking again with it returns the first question, so a restart does not ask twice |
 
 Never put passwords, keys or private customer data in a question. Its text appears on a lock screen.
+
+### Show them what you mean
+
+Attach a picture or clip when the decision is about how something looks or behaves. Any `https` address works: a pull request, a preview, an image. `title` says what it shows, such as `before`. Set `type` to `image` or `video` only when the address does not end in an extension like `.png` or `.mp4`.
+
+For a file on this machine, publish it first (png, jpg, webp, gif, mp4 or mov, up to 25 MB), then attach the `url` from the result:
+
+```bash
+curl -sS https://api.fetchbean.com/v1/artifacts/files \
+  -H "X-API-Key: ${FETCHBEAN_API_KEY:-$(cat ~/.config/fetchbean/key)}" \
+  -F "file=@./screenshot.png" -F "title=New checkout page" \
+  -F "visibility=private" -F "ttl=7d"
+```
+
+```json
+"attachments": [{"url": "https://fetchbean.com/a/art_...", "title": "New checkout page"}]
+```
+
+`private` means only the account owner can open it. `ttl` is `1h`, `24h`, `7d` or `never`: pick one longer than the question stays open. Check the picture for keys and customer data before you send it.
 
 ## 2. Wait
 
@@ -94,6 +114,6 @@ If the question stops mattering, withdraw it so they are not asked for nothing: 
 
 ## Cost
 
-Asking costs 10 credits ($0.001). Withdrawing costs 1. Waiting with the script is free.
+Asking costs 10 credits ($0.001), and so does publishing a file. Withdrawing costs 1. Waiting with the script is free.
 
 Check the current fields any time with `GET https://api.fetchbean.com/discover?q=ask a human` (no key needed).
