@@ -1,6 +1,6 @@
 {
   "repo": "Tinkerers-Labs/fetchbean-skills",
-  "count": 26,
+  "count": 27,
   "skills": [
     {
       "name": "fetchbean",
@@ -17,6 +17,14 @@
       "provider": null,
       "install": "npx skills add Tinkerers-Labs/fetchbean-skills --skill fetchbean-artifacts",
       "url": "https://github.com/Tinkerers-Labs/fetchbean-skills/blob/main/skills/fetchbean-artifacts/SKILL.md"
+    },
+    {
+      "name": "fetchbean-ask",
+      "description": "Ask the user a question while they are away from the chat, and wait for the answer, through fetchbean. The question reaches their fetchbean dashboard, the fetchbean iPhone app if they use it, and Telegram if they linked it. Use when a background, scheduled or long-running agent needs a decision, an approval or a missing fact from its user, or when the user says 'ask me on my phone', 'ping me if you need me', 'I'm heading out, message me', 'get my approval first', 'check with me before you deploy', or 'don't stop, just ask me'. Works from Claude Code, Codex, Cursor or any agent with a shell or the fetchbean MCP server, on a fetchbean key alone. Not for a user who is replying in this chat (ask there), for news that needs no answer, or for messaging anyone else.",
+      "kind": "capability",
+      "provider": null,
+      "install": "npx skills add Tinkerers-Labs/fetchbean-skills --skill fetchbean-ask",
+      "url": "https://github.com/Tinkerers-Labs/fetchbean-skills/blob/main/skills/fetchbean-ask/SKILL.md"
     },
     {
       "name": "fetchbean-buffer",

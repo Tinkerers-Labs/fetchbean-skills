@@ -44,6 +44,7 @@ you need) or a **per-service** skill for anything you use a lot.
 | [fetchbean-replicate](skills/fetchbean-replicate) | Run any model on Replicate — images, video, audio, text; search the catalog, poll predictions, fine-tune |
 | [fetchbean-chatwoot](skills/fetchbean-chatwoot) | Your Chatwoot support inbox — conversations, replies and notes, resolve, assign, label, reports |
 | [fetchbean-intercom](skills/fetchbean-intercom) | Your Intercom inbox — search conversations and contacts, reply, close, snooze, assign, tickets, help center |
+| [fetchbean-ask](skills/fetchbean-ask) | Ask the user a question while they are away, on their phone or dashboard, and wait for the answer |
 | [fetchbean-artifacts](skills/fetchbean-artifacts) | Publish a report/dashboard/page and get a shareable URL — from any agent, no connection |
 | [fetchbean-plain](skills/fetchbean-plain) | Your Plain support inbox — threads, replies, notes, labels, plus tenants, companies, tiers and SLAs |
 | [fetchbean-tailscale](skills/fetchbean-tailscale) | Your Tailscale tailnet — devices, users, routes, DNS, the access policy, auth keys, posture |

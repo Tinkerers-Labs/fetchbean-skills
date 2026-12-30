@@ -28,6 +28,7 @@ function frontmatter(md) {
 // spanning several providers. Not derivable from the name, so they are listed.
 const CAPABILITIES = new Set([
   "fetchbean-artifacts",
+  "fetchbean-ask",
   "fetchbean-read-anything",
   "fetchbean-llms-txt",
   "fetchbean-research",

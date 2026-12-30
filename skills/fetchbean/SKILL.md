@@ -69,6 +69,7 @@ For a service you use a lot, install its dedicated skill instead of leaning on `
 - **fetchbean-llms-txt** — create or audit a compact linked llms.txt index from a site's public surface
 - **fetchbean-research** — papers by topic, author or DOI, across arXiv and Crossref
 - **fetchbean-company-diligence** — SEC filings and financials, plus a company's domain and infrastructure footprint
+- **fetchbean-ask** — ask the user a question while they are away, and wait for the answer
 - **fetchbean-artifacts** — publish a page and get a shareable link
 
 **By service**:

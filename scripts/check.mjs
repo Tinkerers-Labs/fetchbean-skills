@@ -82,7 +82,7 @@ for (const dir of dirs) {
       .map(([, prefix, rest]) => `${prefix}_${rest}`),
   ]);
   // The meta-tools are routes rather than catalog entries.
-  for (const meta of ["run", "request", "discover", "describe", "catalog"]) referenced.delete(meta);
+  for (const meta of ["run", "request", "discover", "describe", "catalog", "wait"]) referenced.delete(meta);
   const unknown = [...referenced].filter((t) => !tools.has(t)).sort();
   if (unknown.length) problems.push(`${dir}: names ${unknown.length} tool(s) not in the catalog — ${unknown.join(", ")}`);
 }
