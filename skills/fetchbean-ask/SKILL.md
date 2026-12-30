@@ -25,7 +25,7 @@ chmod 600 ~/.config/fetchbean/key
 curl -fsS https://fetchbean.com/wait.sh -o ~/.config/fetchbean/wait.sh
 ```
 
-If the key has limited permissions, it needs write access to questions. To get alerts on a phone, the user signs in to the fetchbean iPhone app with the same account and turns on alerts, or links Telegram in the dashboard. Without either, questions only wait in the dashboard.
+If the key has limited permissions, it needs write access to questions. To get alerts on a phone, the user signs in to the fetchbean iPhone app with the same account and turns on alerts, or links Telegram in the dashboard. Without either, questions only wait in the dashboard. They choose which questions ring, and quiet hours can hold back even urgent ones, so never count on an instant answer.
 
 ## 1. Ask
 
@@ -54,6 +54,7 @@ Keep the `id` from the result. Over MCP, call `run` with the same `provider`, `e
 | `recommended` | Your suggestion. It is shown and never followed by itself |
 | `default` | The answer that counts if they do not reply in time. **Only for choices that can be undone.** Leave it out for spending, publishing, deleting, or messaging people |
 | `expires_in_minutes` | Up to 30 days. Left out, it is 1 hour with a `default` and 1 day without. Allow for sleep |
+| `urgent` | Set to `true` to make their iPhone ring like an alarm until they answer. Only when waiting an hour would cause harm or real cost, such as a live outage or money being spent. Used for less, they will turn it off |
 | `asked_by` | Your name and project. It is the title of the alert |
 | `key` | Your own name for this question, such as `my-app:release-2.4`. Asking again with it returns the first question, so a restart does not ask twice |
 
